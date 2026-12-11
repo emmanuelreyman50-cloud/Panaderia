@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="empty-products-title">
+  <title id="empty-products-title">Canasta de pan vacía</title>
+  <defs>
+    <linearGradient id="ep-basket" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c58f52"/>
+      <stop offset="1" stop-color="#a06a32"/>
+    </linearGradient>
+  </defs>
+  <circle cx="160" cy="108" r="88" fill="#f2e6d6"/>
+  <g>
+    <path d="M84 104h152l-16 66c-2 9-10 15-19 15h-82c-9 0-17-6-19-15Z" fill="url(#ep-basket)"/>
+    <path d="M94 120h132M100 140h120M106 160h108" stroke="#f0d8b6" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+    <path d="M112 104c0-34 20-56 48-56s48 22 48 56" fill="none" stroke="#8a5727" stroke-width="7" stroke-linecap="round"/>
+    <path d="M130 104c0-22 12-36 30-36s30 14 30 36" fill="none" stroke="#8a5727" stroke-width="5" stroke-linecap="round" opacity="0.7"/>
+  </g>
+  <g fill="#c59a66" opacity="0.8">
+    <path d="M60 66c6-10 18-12 24-4 5 7 1 17-8 19-8 2-16-5-16-15Z"/>
+    <path d="M240 76c4-7 13-8 18-3 4 5 1 12-6 14-6 1-12-4-12-11Z"/>
+  </g>
+</svg>

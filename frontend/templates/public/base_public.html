@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ page_title }}{% endblock %}</title>
+    <meta name="description" content="{{ page_description }}">
+    {% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+    <meta name="robots" content="index,follow">
+    <meta property="og:site_name" content="{{ store.business_name }}">
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:title" content="{{ page_title }}">
+    <meta property="og:description" content="{{ page_description }}">
+    {% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+    {% if og_image %}<meta property="og:image" content="{{ og_image }}">{% endif %}
+    <meta name="theme-color" content="#f7efe3">
+    <link rel="stylesheet" href="/static/css/base.css">
+    <link rel="stylesheet" href="/static/css/public.css">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header" data-site-header>
+        <div class="container header-inner">
+            <a class="brand" href="/" aria-label="Ir al inicio de {{ store.business_name }}">
+                <img class="brand-logo" src="{{ store.logo_url or default_logo }}" alt="Logo de {{ store.business_name }}">
+                <span class="brand-text">
+                    <span class="brand-name">{{ store.business_name }}</span>
+                    <span class="brand-tagline">Panadería artesanal</span>
+                </span>
+            </a>
+
+            <button class="nav-toggle" type="button" data-nav-toggle aria-controls="main-nav" aria-expanded="false">
+                <span class="nav-toggle-box" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
+                <span class="sr-only">Abrir menú de navegación</span>
+            </button>
+
+            <nav class="main-nav" id="main-nav" data-main-nav aria-label="Navegación principal">
+                <a class="nav-link{% if active_page == 'inicio' %} is-active{% endif %}" href="/">Inicio</a>
+                <a class="nav-link{% if active_page == 'catalogo' %} is-active{% endif %}" href="/catalogo">Catálogo</a>
+                <a class="nav-link{% if active_page == 'categorias' %} is-active{% endif %}" href="/categorias">Categorías</a>
+                <a class="nav-link{% if active_page == 'contacto' %} is-active{% endif %}" href="/contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="contenido">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="footer-brand-row">
+                    <img class="footer-logo" src="{{ store.logo_url or default_logo }}" alt="" aria-hidden="true">
+                    <strong>{{ store.business_name }}</strong>
+                </div>
+                <p>{{ store.description or 'Pan artesanal horneado con dedicación.' }}</p>
+            </div>
+            <div class="footer-column">
+                <h2 class="footer-title">Navegación</h2>
+                <a href="/">Inicio</a>
+                <a href="/catalogo">Catálogo</a>
+                <a href="/categorias">Categorías</a>
+                <a href="/contacto">Contacto</a>
+            </div>
+            <div class="footer-column">
+                <h2 class="footer-title">Visítanos o escríbenos</h2>
+                {% if store.address %}<p>{{ store.address }}</p>{% endif %}
+                {% if store.phone %}<a href="tel:{{ store.phone }}">{{ store.phone }}</a>{% endif %}
+                {% if store.email %}<a href="mailto:{{ store.email }}">{{ store.email }}</a>{% endif %}
+                {% if not store.address and not store.phone and not store.email %}
+                <p>La información de contacto estará disponible muy pronto.</p>
+                {% endif %}
+            </div>
+            <div class="footer-column">
+                <h2 class="footer-title">Síguenos</h2>
+                {% if store.facebook %}<a href="{{ store.facebook }}" target="_blank" rel="noopener noreferrer">Facebook</a>{% endif %}
+                {% if store.instagram %}<a href="{{ store.instagram }}" target="_blank" rel="noopener noreferrer">Instagram</a>{% endif %}
+                {% if store.whatsapp %}<a href="{{ store.whatsapp }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>{% endif %}
+                {% if not store.facebook and not store.instagram and not store.whatsapp %}
+                <p>Muy pronto encontrarás nuestras redes sociales.</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© {{ current_year }} {{ store.business_name }}. Todos los derechos reservados.</p>
+            <p class="footer-note">Hecho con ingredientes honestos y tiempo.</p>
+        </div>
+    </footer>
+
+    <div class="toast-container" id="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="/static/js/site.js"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

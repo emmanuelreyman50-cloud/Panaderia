@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" role="img" aria-labelledby="empty-messages-title">
+  <title id="empty-messages-title">Bandeja de mensajes vacía</title>
+  <circle cx="160" cy="110" r="88" fill="#f2e6d6"/>
+  <g>
+    <path d="M92 74h136c8 0 14 6 14 14v54c0 8-6 14-14 14H92c-8 0-14-6-14-14V88c0-8 6-14 14-14Z" fill="#fbf4e9" stroke="#b98a54" stroke-width="4"/>
+    <path d="m86 82 74 52 74-52" fill="none" stroke="#b98a54" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M78 156v14c0 8 6 14 14 14h136c8 0 14-6 14-14v-14" fill="none" stroke="#d8b58a" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g stroke="#cfa877" stroke-width="4" stroke-linecap="round" opacity="0.85">
+    <path d="M60 104v18M51 113h18"/>
+    <path d="M256 128v16M248 136h16"/>
+  </g>
+</svg>

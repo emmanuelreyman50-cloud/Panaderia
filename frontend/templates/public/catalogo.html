@@ -1,0 +1,92 @@
+{% extends "public/base_public.html" %}
+
+{% block content %}
+<section class="page-hero page-hero-compact">
+    <div class="container">
+        <p class="eyebrow">Nuestra selección</p>
+        <h1>Catálogo de panes y productos</h1>
+        <p>Encuentra el pan que acompaña tu día. Filtra por categoría o busca por nombre y descripción.</p>
+    </div>
+</section>
+
+<section class="section section-tight-top">
+    <div class="container">
+        <div class="catalog-toolbar">
+            <form class="search-form" id="catalog-search-form" role="search">
+                <label class="sr-only" for="catalog-search">Buscar productos</label>
+                <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <input id="catalog-search" name="buscar" type="search" placeholder="Buscar por nombre o descripción…" maxlength="100" value="{{ request.query_params.get('buscar', '') }}" autocomplete="off">
+                <button class="btn btn-primary btn-small" type="submit">Buscar</button>
+            </form>
+            <div class="catalog-filter-block">
+                <span class="filter-label">Categorías</span>
+                <div class="category-chips" id="category-chips">
+                    <a class="chip is-active" href="/catalogo" data-category="">Todas</a>
+                    {% for category in categories %}
+                    <a class="chip" href="/catalogo?categoria={{ category.slug }}" data-category="{{ category.slug }}">{{ category.name }}</a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <div class="catalog-meta">
+            <p id="catalog-results" class="results-count" aria-live="polite">Cargando productos…</p>
+            <button class="btn btn-ghost btn-small" type="button" id="clear-filters" hidden>Limpiar filtros</button>
+        </div>
+
+        <div class="product-grid product-grid-catalog" id="catalog-grid" aria-live="polite">
+            <article class="product-card skeleton-card" aria-hidden="true">
+                <div class="skeleton skeleton-image"></div>
+                <div class="skeleton skeleton-line"></div>
+                <div class="skeleton skeleton-line short"></div>
+            </article>
+            <article class="product-card skeleton-card" aria-hidden="true">
+                <div class="skeleton skeleton-image"></div>
+                <div class="skeleton skeleton-line"></div>
+                <div class="skeleton skeleton-line short"></div>
+            </article>
+            <article class="product-card skeleton-card" aria-hidden="true">
+                <div class="skeleton skeleton-image"></div>
+                <div class="skeleton skeleton-line"></div>
+                <div class="skeleton skeleton-line short"></div>
+            </article>
+            <article class="product-card skeleton-card" aria-hidden="true">
+                <div class="skeleton skeleton-image"></div>
+                <div class="skeleton skeleton-line"></div>
+                <div class="skeleton skeleton-line short"></div>
+            </article>
+            <article class="product-card skeleton-card" aria-hidden="true">
+                <div class="skeleton skeleton-image"></div>
+                <div class="skeleton skeleton-line"></div>
+                <div class="skeleton skeleton-line short"></div>
+            </article>
+            <article class="product-card skeleton-card" aria-hidden="true">
+                <div class="skeleton skeleton-image"></div>
+                <div class="skeleton skeleton-line"></div>
+                <div class="skeleton skeleton-line short"></div>
+            </article>
+        </div>
+
+        <div class="empty-state" id="catalog-empty" hidden>
+            <img src="/static/img/empty-products.svg" alt="" aria-hidden="true">
+            <h2 id="catalog-empty-title">Aún no hay productos</h2>
+            <p id="catalog-empty-message">Estamos preparando nuevas delicias. Vuelve pronto para descubrirlas.</p>
+            <button class="btn btn-secondary" type="button" id="catalog-empty-reset" hidden>Ver todos los productos</button>
+        </div>
+
+        <nav class="pagination" id="catalog-pagination" aria-label="Paginación del catálogo" hidden>
+            <button class="pagination-button" type="button" id="page-prev" aria-label="Página anterior">← Anterior</button>
+            <span class="pagination-status" id="page-status"></span>
+            <button class="pagination-button" type="button" id="page-next" aria-label="Página siguiente">Siguiente →</button>
+        </nav>
+
+        <noscript>
+            <div class="notice-box">Activa JavaScript para usar el buscador, los filtros y la paginación del catálogo.</div>
+        </noscript>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="/static/js/pages/catalogo.js"></script>
+{% endblock %}

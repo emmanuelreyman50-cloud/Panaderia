@@ -1,0 +1,47 @@
+{% extends "admin/base_auth.html" %}
+
+{% block form_content %}
+<div class="auth-card">
+    <div class="auth-card-heading">
+        <span class="auth-step">Recuperación local</span>
+        <h2>Restablece tu contraseña</h2>
+        <p>Usa el código de recuperación que guardaste durante la configuración inicial. El código quedará invalidado después de usarlo.</p>
+    </div>
+
+    <form id="recover-form" class="form" novalidate>
+        <div class="form-field">
+            <label for="recover-email">Correo electrónico</label>
+            <input id="recover-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+            <p class="field-error" data-error-for="email" hidden></p>
+        </div>
+        <div class="form-field">
+            <label for="recover-code">Código de recuperación</label>
+            <input id="recover-code" name="recovery_code" type="text" autocomplete="one-time-code" maxlength="40" placeholder="XXXX-XXXX-XXXX" required>
+            <p class="field-hint">Puedes escribirlo con o sin guiones.</p>
+            <p class="field-error" data-error-for="recovery_code" hidden></p>
+        </div>
+        <div class="form-field">
+            <label for="recover-password">Nueva contraseña</label>
+            <input id="recover-password" name="new_password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+            <p class="field-hint">Mínimo 8 caracteres.</p>
+            <p class="field-error" data-error-for="new_password" hidden></p>
+        </div>
+        <div class="form-field">
+            <label for="recover-password-confirm">Confirmar nueva contraseña</label>
+            <input id="recover-password-confirm" name="new_password_confirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+            <p class="field-error" data-error-for="new_password_confirm" hidden></p>
+        </div>
+        <div class="form-status" id="recover-status" role="status" aria-live="polite"></div>
+        <button class="btn btn-primary btn-block" type="submit" id="recover-submit">Restablecer contraseña</button>
+    </form>
+
+    <div class="auth-links">
+        <a href="/admin/iniciar-sesion">Volver a iniciar sesión</a>
+        <a href="/">← Volver a la tienda</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="/static/js/admin/recover.js"></script>
+{% endblock %}

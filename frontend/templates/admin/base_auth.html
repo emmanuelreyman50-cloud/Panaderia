@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} | {{ store.business_name }}</title>
+    <meta name="description" content="{{ page_description }}">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#2f241d">
+    <link rel="stylesheet" href="/static/css/base.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="auth-body">
+    <main class="auth-shell">
+        <section class="auth-brand-panel" aria-label="Información de la tienda">
+            <a class="auth-brand" href="/">
+                <img src="{{ store.logo_url or default_logo }}" alt="Logo de {{ store.business_name }}">
+                <span>{{ store.business_name }}</span>
+            </a>
+            <div class="auth-brand-copy">
+                <p class="eyebrow eyebrow-light">Panel administrativo</p>
+                <h1>Todo tu horno,<br>en un solo lugar.</h1>
+                <p>Gestiona productos, categorías y mensajes de tu panadería de forma sencilla y segura.</p>
+            </div>
+            <div class="auth-brand-art" aria-hidden="true">
+                <img src="/static/img/hero-pan.svg" alt="">
+            </div>
+            <div class="auth-brand-footer">
+                <a href="/">← Volver a la tienda</a>
+                <span>Acceso privado</span>
+            </div>
+        </section>
+
+        <section class="auth-form-panel">
+            <div class="auth-form-inner">
+                {% block form_content %}{% endblock %}
+                <p class="auth-legal">© {{ current_year }} {{ store.business_name }} · Acceso exclusivo del administrador.</p>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast-container" id="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,35 @@
+{% extends "admin/base_auth.html" %}
+
+{% block form_content %}
+<div class="auth-card">
+    <div class="auth-card-heading">
+        <span class="auth-step">Bienvenido de nuevo</span>
+        <h2>Inicia sesión</h2>
+        <p>Accede al panel para administrar tu tienda de pan.</p>
+    </div>
+
+    <form id="login-form" class="form" novalidate>
+        <div class="form-field">
+            <label for="login-email">Correo electrónico</label>
+            <input id="login-email" name="email" type="email" autocomplete="username" maxlength="254" required autofocus>
+            <p class="field-error" data-error-for="email" hidden></p>
+        </div>
+        <div class="form-field">
+            <label for="login-password">Contraseña</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+            <p class="field-error" data-error-for="password" hidden></p>
+        </div>
+        <div class="form-status" id="login-status" role="status" aria-live="polite"></div>
+        <button class="btn btn-primary btn-block" type="submit" id="login-submit">Entrar al panel</button>
+    </form>
+
+    <div class="auth-links">
+        <a href="/admin/recuperar-contrasena">Olvidé mi contraseña</a>
+        <a href="/">← Volver a la tienda</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="/static/js/admin/login.js"></script>
+{% endblock %}

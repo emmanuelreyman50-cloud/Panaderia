@@ -1,0 +1,50 @@
+{% extends "admin/base_auth.html" %}
+
+{% block form_content %}
+<div class="auth-card">
+    <div class="auth-card-heading">
+        <span class="auth-step">Primer inicio</span>
+        <h2>Crea tu cuenta de administrador</h2>
+        <p>Este registro solo está disponible mientras la tienda no tenga un administrador. Después quedará bloqueado.</p>
+    </div>
+
+    <form id="setup-form" class="form" novalidate>
+        <div class="form-field">
+            <label for="setup-email">Correo electrónico</label>
+            <input id="setup-email" name="email" type="email" autocomplete="username" maxlength="254" required>
+            <p class="field-error" data-error-for="email" hidden></p>
+        </div>
+        <div class="form-field">
+            <label for="setup-password">Contraseña</label>
+            <input id="setup-password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+            <p class="field-hint">Mínimo 8 caracteres. Puedes usar letras, números y símbolos.</p>
+            <p class="field-error" data-error-for="password" hidden></p>
+        </div>
+        <div class="form-field">
+            <label for="setup-password-confirm">Confirmar contraseña</label>
+            <input id="setup-password-confirm" name="password_confirm" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+            <p class="field-error" data-error-for="password_confirm" hidden></p>
+        </div>
+        <div class="form-status" id="setup-status" role="status" aria-live="polite"></div>
+        <button class="btn btn-primary btn-block" type="submit" id="setup-submit">Crear administrador</button>
+    </form>
+</div>
+
+<dialog class="modal recovery-dialog" id="recovery-dialog" aria-labelledby="recovery-dialog-title">
+    <div class="modal-body">
+        <span class="auth-step">Guarda este código</span>
+        <h2 id="recovery-dialog-title">Tu código de recuperación</h2>
+        <p>Este código se muestra una sola vez. Lo necesitarás si olvidas tu contraseña. Guárdalo en un lugar seguro y privado.</p>
+        <div class="recovery-code" id="recovery-code" aria-live="polite"></div>
+        <button class="btn btn-secondary btn-block" type="button" id="copy-recovery-code">Copiar código</button>
+        <p class="field-hint">Si pierdes el código, podrás generar uno nuevo desde el panel iniciando sesión con tu contraseña.</p>
+    </div>
+    <div class="modal-footer">
+        <a class="btn btn-primary" href="/admin/iniciar-sesion" id="continue-to-login">Ya lo guardé, continuar</a>
+    </div>
+</dialog>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="/static/js/admin/setup.js"></script>
+{% endblock %}

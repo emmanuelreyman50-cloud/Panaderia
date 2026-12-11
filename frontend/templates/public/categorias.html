@@ -1,0 +1,52 @@
+{% extends "public/base_public.html" %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">Encuentra tu favorito</p>
+        <h1>Nuestras categorías</h1>
+        <p>Del pan de mesa a la bollería más dulce: cada categoría tiene su propio carácter.</p>
+    </div>
+</section>
+
+<section class="section section-tight-top">
+    <div class="container">
+        {% if categories %}
+        <div class="category-grid category-grid-large">
+            {% for category in categories %}
+            <article class="category-card category-card-public">
+                <a class="category-card-link" href="/catalogo?categoria={{ category.slug }}" aria-label="Ver productos de {{ category.name }}">
+                    <div class="category-card-image">
+                        <img src="{{ category.image_url or '/static/img/category-placeholder.svg' }}" alt="Categoría {{ category.name }}" loading="lazy">
+                        <span class="category-count">{{ category.product_count }} producto{% if category.product_count != 1 %}s{% endif %}</span>
+                    </div>
+                    <div class="category-card-body">
+                        <h2>{{ category.name }}</h2>
+                        <p>{{ category.description or 'Descubre nuestra selección de esta categoría.' }}</p>
+                        <span class="text-link">Ver productos <span aria-hidden="true">→</span></span>
+                    </div>
+                </a>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <img src="/static/img/empty-products.svg" alt="" aria-hidden="true">
+            <h2>Pronto habrá nuevas categorías</h2>
+            <p>Estamos organizando nuestras recetas. Vuelve pronto para descubrir todo lo que horneamos.</p>
+            <a class="btn btn-secondary" href="/catalogo">Ver el catálogo</a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<section class="cta-band cta-band-soft">
+    <div class="container cta-band-inner">
+        <div>
+            <p class="eyebrow">¿No sabes por dónde empezar?</p>
+            <h2>El catálogo completo te espera.</h2>
+        </div>
+        <a class="btn btn-secondary" href="/catalogo">Explorar todos los productos</a>
+    </div>
+</section>
+{% endblock %}

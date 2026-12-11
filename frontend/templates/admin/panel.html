@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} | {{ store.business_name }}</title>
+    <meta name="description" content="{{ page_description }}">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#2f241d">
+    <link rel="stylesheet" href="/static/css/base.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="admin-body" data-admin-email="{{ admin.email }}">
+    <a class="skip-link" href="#admin-content">Saltar al contenido</a>
+    <div class="admin-shell">
+        <aside class="admin-sidebar" id="admin-sidebar" aria-label="Menú administrativo">
+            <div class="sidebar-head">
+                <a class="sidebar-brand" href="/admin/panel">
+                    <img src="{{ store.logo_url or default_logo }}" alt="Logo de {{ store.business_name }}">
+                    <span>
+                        <strong>{{ store.business_name }}</strong>
+                        <small>Panel administrativo</small>
+                    </span>
+                </a>
+                <button class="icon-button sidebar-close" type="button" id="sidebar-close" aria-label="Cerrar menú">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <span class="sidebar-label">Principal</span>
+                <button class="sidebar-link is-active" type="button" data-section="dashboard">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+                    <span>Dashboard</span>
+                </button>
+                <button class="sidebar-link" type="button" data-section="products">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5 12 4l7 4.5v7L12 20l-7-4.5v-7Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M5 8.5 12 13l7-4.5M12 13v7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+                    <span>Productos</span>
+                </button>
+                <button class="sidebar-link" type="button" data-section="categories">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6v6H4zM14 6h6v6h-6zM4 16h6v4H4zM14 16h6v4h-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                    <span>Categorías</span>
+                </button>
+                <button class="sidebar-link" type="button" data-section="messages">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+                    <span>Mensajes</span>
+                    <span class="sidebar-badge" id="messages-nav-count" hidden>0</span>
+                </button>
+                <span class="sidebar-label">Configuración</span>
+                <button class="sidebar-link" type="button" data-section="settings">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+                    <span>Información</span>
+                </button>
+                <button class="sidebar-link" type="button" data-section="backups">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4.4 0 8 1.6 8 3.5S16.4 10 12 10 4 8.4 4 6.5 7.6 3 12 3Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 6.5v5c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v-5M4 11.5v5c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v-5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+                    <span>Respaldos</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <span class="avatar" aria-hidden="true">{{ admin.email[:1]|upper }}</span>
+                    <span class="sidebar-user-data">
+                        <strong>Administrador</strong>
+                        <small>{{ admin.email }}</small>
+                    </span>
+                </div>
+                <button class="sidebar-logout" type="button" id="logout-button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5H5v14h4M14 8l4 4-4 4M18 12H9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Cerrar sesión
+                </button>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="admin-topbar-left">
+                    <button class="icon-button mobile-menu-button" type="button" id="sidebar-open" aria-label="Abrir menú">
+                        <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+                    </button>
+                    <div class="admin-page-heading">
+                        <nav class="admin-breadcrumb" aria-label="Ubicación">
+                            <span>Panel</span><span aria-hidden="true">/</span><span id="breadcrumb-current">Dashboard</span>
+                        </nav>
+                        <h1 id="admin-page-title">Dashboard</h1>
+                    </div>
+                </div>
+                <div class="admin-topbar-right">
+                    <a class="btn btn-ghost btn-small view-store-link" href="/" target="_blank" rel="noopener">Ver tienda <span aria-hidden="true">↗</span></a>
+                    <span class="topbar-avatar" title="{{ admin.email }}" aria-hidden="true">{{ admin.email[:1]|upper }}</span>
+                </div>
+            </header>
+
+            <main class="admin-content" id="admin-content">
+                <section class="admin-section is-active" data-section-panel="dashboard" aria-labelledby="dashboard-title">
+                    <h2 class="sr-only" id="dashboard-title">Resumen general</h2>
+                    <div class="stat-grid">
+                        <article class="stat-card stat-card-amber">
+                            <div class="stat-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M4 9.5 12 4l8 5.5v8L12 20l-8-2.5v-8Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 9.5 12 14l8-4.5M12 14v6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+                            </div>
+                            <div><span class="stat-label">Productos totales</span><strong class="stat-value" id="stat-products">—</strong><span class="stat-note" id="stat-products-note">Cargando…</span></div>
+                        </article>
+                        <article class="stat-card stat-card-green">
+                            <div class="stat-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div><span class="stat-label">Productos activos</span><strong class="stat-value" id="stat-active-products">—</strong><span class="stat-note" id="stat-active-products-note">Disponibles en la tienda</span></div>
+                        </article>
+                        <article class="stat-card stat-card-rose">
+                            <div class="stat-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5v5M12 16.5h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+                            </div>
+                            <div><span class="stat-label">Productos inactivos</span><strong class="stat-value" id="stat-inactive-products">—</strong><span class="stat-note">Visibles como «No disponible»</span></div>
+                        </article>
+                        <article class="stat-card stat-card-blue">
+                            <div class="stat-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M4 6h6v6H4zM14 6h6v6h-6zM4 16h6v4H4zM14 16h6v4h-6z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+                            </div>
+                            <div><span class="stat-label">Categorías</span><strong class="stat-value" id="stat-categories">—</strong><span class="stat-note" id="stat-categories-note">Cargando…</span></div>
+                        </article>
+                        <article class="stat-card stat-card-purple">
+                            <div class="stat-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+                            </div>
+                            <div><span class="stat-label">Mensajes recibidos</span><strong class="stat-value" id="stat-messages">—</strong><span class="stat-note" id="stat-messages-note">Cargando…</span></div>
+                        </article>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <article class="panel-card">
+                            <div class="panel-card-heading">
+                                <div><h3>Productos por categoría</h3><p>Distribución actual del catálogo.</p></div>
+                            </div>
+                            <div class="chart-list" id="dashboard-category-chart">
+                                <div class="skeleton skeleton-line"></div>
+                                <div class="skeleton skeleton-line"></div>
+                                <div class="skeleton skeleton-line short"></div>
+                            </div>
+                        </article>
+                        <article class="panel-card">
+                            <div class="panel-card-heading">
+                                <div><h3>Mensajes de los últimos 7 días</h3><p>Actividad del formulario de contacto.</p></div>
+                            </div>
+                            <div class="mini-bar-chart" id="dashboard-message-chart" aria-label="Gráfica de mensajes por día"></div>
+                        </article>
+                    </div>
+
+                    <div class="dashboard-grid dashboard-grid-bottom">
+                        <article class="panel-card">
+                            <div class="panel-card-heading">
+                                <div><h3>Últimos productos</h3><p>Los registros más recientes.</p></div>
+                                <button class="text-button" type="button" data-goto-section="products">Ver todos</button>
+                            </div>
+                            <div class="compact-list" id="dashboard-recent-products"></div>
+                        </article>
+                        <article class="panel-card">
+                            <div class="panel-card-heading">
+                                <div><h3>Mensajes recientes</h3><p>Consultas recibidas desde el formulario.</p></div>
+                                <button class="text-button" type="button" data-goto-section="messages">Ver todos</button>
+                            </div>
+                            <div class="compact-list" id="dashboard-recent-messages"></div>
+                        </article>
+                        <article class="panel-card quick-actions-card">
+                            <div class="panel-card-heading"><div><h3>Accesos rápidos</h3><p>Atajos para las tareas frecuentes.</p></div></div>
+                            <div class="quick-actions">
+                                <button class="quick-action" type="button" data-action="quick-product">
+                                    <span class="quick-action-icon" aria-hidden="true">＋</span>
+                                    <span><strong>Nuevo producto</strong><small>Agrega un pan al catálogo</small></span>
+                                </button>
+                                <button class="quick-action" type="button" data-action="quick-category">
+                                    <span class="quick-action-icon" aria-hidden="true">＋</span>
+                                    <span><strong>Nueva categoría</strong><small>Organiza tus productos</small></span>
+                                </button>
+                                <button class="quick-action" type="button" data-action="quick-backup">
+                                    <span class="quick-action-icon" aria-hidden="true">↓</span>
+                                    <span><strong>Crear respaldo</strong><small>Protege tus datos</small></span>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="admin-section" data-section-panel="products" aria-labelledby="products-title">
+                    <div class="section-toolbar">
+                        <div>
+                            <h2 id="products-title">Productos</h2>
+                            <p>Administra los panes y productos de la tienda.</p>
+                        </div>
+                        <button class="btn btn-primary btn-small" type="button" id="add-product">
+                            <span aria-hidden="true">＋</span> Nuevo producto
+                        </button>
+                    </div>
+                    <div class="filter-bar">
+                        <div class="filter-field filter-search">
+                            <label class="sr-only" for="product-search">Buscar productos</label>
+                            <input id="product-search" type="search" placeholder="Buscar producto…" maxlength="100">
+                        </div>
+                        <div class="filter-field">
+                            <label class="sr-only" for="product-status-filter">Estado</label>
+                            <select id="product-status-filter">
+                                <option value="">Todos los estados</option>
+                                <option value="active">Activos</option>
+                                <option value="inactive">Inactivos</option>
+                            </select>
+                        </div>
+                        <div class="filter-field">
+                            <label class="sr-only" for="product-category-filter">Categoría</label>
+                            <select id="product-category-filter"><option value="">Todas las categorías</option></select>
+                        </div>
+                        <button class="btn btn-ghost btn-small" type="button" id="clear-product-filters">Limpiar</button>
+                    </div>
+                    <div class="table-card">
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Producto</th>
+                                        <th scope="col">Categoría</th>
+                                        <th scope="col">Precio</th>
+                                        <th scope="col">Estado</th>
+                                        <th scope="col" class="text-right">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="products-tbody"></tbody>
+                            </table>
+                        </div>
+                        <div class="table-empty" id="products-empty" hidden>
+                            <p>No hay productos que coincidan con los filtros.</p>
+                        </div>
+                        <div class="table-footer">
+                            <span id="products-count" class="table-count">—</span>
+                            <div class="pagination pagination-compact" id="products-pagination" hidden>
+                                <button class="pagination-button" type="button" id="products-prev">←</button>
+                                <span id="products-page-status"></span>
+                                <button class="pagination-button" type="button" id="products-next">→</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="admin-section" data-section-panel="categories" aria-labelledby="categories-title">
+                    <div class="section-toolbar">
+                        <div>
+                            <h2 id="categories-title">Categorías</h2>
+                            <p>Organiza el catálogo por tipos de producto.</p>
+                        </div>
+                        <button class="btn btn-primary btn-small" type="button" id="add-category">
+                            <span aria-hidden="true">＋</span> Nueva categoría
+                        </button>
+                    </div>
+                    <div class="category-admin-grid" id="categories-grid"></div>
+                    <div class="empty-state empty-state-small" id="categories-empty" hidden>
+                        <img src="/static/img/empty-products.svg" alt="" aria-hidden="true">
+                        <h3>Aún no hay categorías</h3>
+                        <p>Crea la primera categoría para empezar a organizar tus productos.</p>
+                        <button class="btn btn-secondary btn-small" type="button" id="categories-empty-add">Crear categoría</button>
+                    </div>
+                </section>
+
+                <section class="admin-section" data-section-panel="messages" aria-labelledby="messages-title">
+                    <div class="section-toolbar">
+                        <div>
+                            <h2 id="messages-title">Mensajes de contacto</h2>
+                            <p>Consulta y elimina los mensajes recibidos desde la tienda.</p>
+                        </div>
+                        <span class="badge-soft" id="messages-total">0 mensajes</span>
+                    </div>
+                    <div class="messages-list" id="messages-list"></div>
+                    <div class="empty-state empty-state-small" id="messages-empty" hidden>
+                        <img src="/static/img/empty-messages.svg" alt="" aria-hidden="true">
+                        <h3>No hay mensajes por ahora</h3>
+                        <p>Los mensajes que envíen desde la página de contacto aparecerán aquí.</p>
+                    </div>
+                    <div class="pagination pagination-centered" id="messages-pagination" hidden>
+                        <button class="pagination-button" type="button" id="messages-prev">← Anterior</button>
+                        <span id="messages-page-status"></span>
+                        <button class="pagination-button" type="button" id="messages-next">Siguiente →</button>
+                    </div>
+                </section>
+
+                <section class="admin-section" data-section-panel="settings" aria-labelledby="settings-title">
+                    <div class="section-toolbar">
+                        <div>
+                            <h2 id="settings-title">Información de la tienda</h2>
+                            <p>Estos datos se muestran en la tienda pública y en el panel.</p>
+                        </div>
+                        <a class="btn btn-ghost btn-small" href="/" target="_blank" rel="noopener">Ver tienda ↗</a>
+                    </div>
+
+                    <div class="settings-grid">
+                        <form class="panel-card form" id="settings-form" novalidate>
+                            <div class="panel-card-heading"><div><h3>Datos generales</h3><p>Identidad y datos de contacto del negocio.</p></div></div>
+                            <div class="form-grid">
+                                <div class="form-field">
+                                    <label for="settings-business-name">Nombre del negocio</label>
+                                    <input id="settings-business-name" name="business_name" type="text" maxlength="120" required>
+                                    <p class="field-error" data-error-for="business_name" hidden></p>
+                                </div>
+                                <div class="form-field">
+                                    <label for="settings-phone">Teléfono</label>
+                                    <input id="settings-phone" name="phone" type="text" maxlength="50">
+                                    <p class="field-error" data-error-for="phone" hidden></p>
+                                </div>
+                                <div class="form-field form-field-full">
+                                    <label for="settings-description">Descripción</label>
+                                    <textarea id="settings-description" name="description" rows="4" maxlength="2000"></textarea>
+                                    <p class="field-error" data-error-for="description" hidden></p>
+                                </div>
+                                <div class="form-field">
+                                    <label for="settings-email">Correo electrónico</label>
+                                    <input id="settings-email" name="email" type="email" maxlength="254">
+                                    <p class="field-error" data-error-for="email" hidden></p>
+                                </div>
+                                <div class="form-field">
+                                    <label for="settings-address">Dirección</label>
+                                    <input id="settings-address" name="address" type="text" maxlength="250">
+                                    <p class="field-error" data-error-for="address" hidden></p>
+                                </div>
+                                <div class="form-field">
+                                    <label for="settings-facebook">Facebook (URL)</label>
+                                    <input id="settings-facebook" name="facebook" type="url" maxlength="300" placeholder="https://facebook.com/…">
+                                    <p class="field-error" data-error-for="facebook" hidden></p>
+                                </div>
+                                <div class="form-field">
+                                    <label for="settings-instagram">Instagram (URL)</label>
+                                    <input id="settings-instagram" name="instagram" type="url" maxlength="300" placeholder="https://instagram.com/…">
+                                    <p class="field-error" data-error-for="instagram" hidden></p>
+                                </div>
+                                <div class="form-field">
+                                    <label for="settings-whatsapp">WhatsApp (URL)</label>
+                                    <input id="settings-whatsapp" name="whatsapp" type="url" maxlength="300" placeholder="https://wa.me/…">
+                                    <p class="field-error" data-error-for="whatsapp" hidden></p>
+                                </div>
+                            </div>
+                            <div class="form-status" id="settings-status" role="status" aria-live="polite"></div>
+                            <div class="form-actions">
+                                <button class="btn btn-primary" type="submit" id="settings-submit">Guardar información</button>
+                            </div>
+                        </form>
+
+                        <div class="settings-side">
+                            <article class="panel-card logo-card">
+                                <div class="panel-card-heading"><div><h3>Logo principal</h3><p>Se usa en la tienda y en el panel.</p></div></div>
+                                <div class="logo-preview-wrap">
+                                    <img id="settings-logo-preview" src="{{ store.logo_url or default_logo }}" alt="Logo actual de la tienda">
+                                </div>
+                                <div class="form-field">
+                                    <label for="logo-file">Nuevo logo (JPG o PNG, máx. 5 MB)</label>
+                                    <input id="logo-file" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+                                </div>
+                                <div class="button-row">
+                                    <button class="btn btn-secondary btn-small" type="button" id="logo-upload">Subir logo</button>
+                                    <button class="btn btn-danger-ghost btn-small" type="button" id="logo-remove" {% if not store.logo_url %}disabled{% endif %}>Eliminar logo</button>
+                                </div>
+                                <p class="field-hint">JPG, JPEG o PNG. Tamaño máximo: 5 MB.</p>
+                            </article>
+
+                            <article class="panel-card security-card">
+                                <div class="panel-card-heading"><div><h3>Código de recuperación</h3><p>Genera un nuevo código si el anterior se perdió.</p></div></div>
+                                <form id="recovery-code-form" class="form" novalidate>
+                                    <div class="form-field">
+                                        <label for="recovery-current-password">Contraseña actual</label>
+                                        <input id="recovery-current-password" name="current_password" type="password" autocomplete="current-password" maxlength="128" required>
+                                        <p class="field-error" data-error-for="current_password" hidden></p>
+                                    </div>
+                                    <div class="form-status" id="recovery-code-status" role="status" aria-live="polite"></div>
+                                    <button class="btn btn-ghost btn-small" type="submit" id="regenerate-recovery">Generar nuevo código</button>
+                                </form>
+                                <p class="field-hint">El código anterior quedará invalidado inmediatamente.</p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="admin-section" data-section-panel="backups" aria-labelledby="backups-title">
+                    <div class="section-toolbar">
+                        <div>
+                            <h2 id="backups-title">Copias de seguridad</h2>
+                            <p>Respalda la base de datos, las imágenes, la información de la tienda y el logo.</p>
+                        </div>
+                        <button class="btn btn-primary btn-small" type="button" id="create-backup">
+                            <span aria-hidden="true">↓</span> Crear respaldo
+                        </button>
+                    </div>
+
+                    <div class="backup-layout">
+                        <article class="panel-card">
+                            <div class="panel-card-heading"><div><h3>Respaldos disponibles</h3><p>Los archivos se guardan localmente en la carpeta de respaldos.</p></div></div>
+                            <div class="backup-list" id="backups-list"></div>
+                            <div class="empty-state empty-state-small" id="backups-empty" hidden>
+                                <h3>Aún no hay respaldos</h3>
+                                <p>Crea el primer respaldo para proteger la información de tu tienda.</p>
+                            </div>
+                        </article>
+                        <article class="panel-card">
+                            <div class="panel-card-heading"><div><h3>Restaurar desde un archivo</h3><p>Sube un respaldo ZIP generado por esta tienda.</p></div></div>
+                            <form id="backup-upload-form" class="form" novalidate>
+                                <div class="form-field">
+                                    <label for="backup-file">Archivo de respaldo (.zip)</label>
+                                    <input id="backup-file" type="file" accept=".zip,application/zip" required>
+                                </div>
+                                <div class="form-status" id="backup-upload-status" role="status" aria-live="polite"></div>
+                                <button class="btn btn-secondary btn-small" type="submit" id="backup-upload-submit">Validar y restaurar</button>
+                            </form>
+                            <div class="warning-box">
+                                <strong>Importante</strong>
+                                <p>Restaurar reemplaza los datos actuales y cierra la sesión. Antes de hacerlo se crea automáticamente un respaldo de seguridad.</p>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <dialog class="modal" id="product-dialog" aria-labelledby="product-modal-title">
+        <form id="product-form" class="form" novalidate>
+            <div class="modal-header">
+                <div><span class="auth-step">Catálogo</span><h2 id="product-modal-title">Nuevo producto</h2></div>
+                <button class="icon-button modal-close" type="button" data-close-dialog aria-label="Cerrar">×</button>
+            </div>
+            <div class="modal-body modal-body-scroll">
+                <input type="hidden" id="product-id">
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="product-name">Nombre</label>
+                        <input id="product-name" type="text" maxlength="120" required>
+                        <p class="field-error" data-error-for="name" hidden></p>
+                    </div>
+                    <div class="form-field">
+                        <label for="product-price">Precio (COP)</label>
+                        <input id="product-price" type="number" min="0" max="999999999" step="1" inputmode="numeric" required>
+                        <p class="field-error" data-error-for="price" hidden></p>
+                    </div>
+                    <div class="form-field">
+                        <label for="product-category">Categoría</label>
+                        <select id="product-category" required></select>
+                        <p class="field-error" data-error-for="category_id" hidden></p>
+                    </div>
+                    <div class="form-field form-field-checkbox">
+                        <label class="checkbox-label" for="product-active">
+                            <input id="product-active" type="checkbox" checked>
+                            <span>Producto activo (disponible)</span>
+                        </label>
+                    </div>
+                    <div class="form-field form-field-full">
+                        <label for="product-description">Descripción</label>
+                        <textarea id="product-description" rows="5" maxlength="3000" required placeholder="Describe el producto, sus ingredientes y su textura…"></textarea>
+                        <p class="field-error" data-error-for="description" hidden></p>
+                    </div>
+                    <div class="form-field form-field-full">
+                        <label for="product-image">Imagen principal (JPG o PNG, máx. 5 MB)</label>
+                        <input id="product-image" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+                        <div class="image-editor">
+                            <img id="product-image-preview" src="/static/img/product-placeholder.svg" alt="Vista previa de la imagen">
+                            <div>
+                                <p class="field-hint">La imagen se reemplaza al seleccionar un archivo nuevo.</p>
+                                <button class="btn btn-danger-ghost btn-small" type="button" id="product-remove-image" hidden>Quitar imagen actual</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-status" id="product-form-status" role="status" aria-live="polite"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" type="button" data-close-dialog>Cancelar</button>
+                <button class="btn btn-primary" type="submit" id="product-submit">Guardar producto</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="modal" id="category-dialog" aria-labelledby="category-modal-title">
+        <form id="category-form" class="form" novalidate>
+            <div class="modal-header">
+                <div><span class="auth-step">Organización</span><h2 id="category-modal-title">Nueva categoría</h2></div>
+                <button class="icon-button modal-close" type="button" data-close-dialog aria-label="Cerrar">×</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="category-id">
+                <div class="form-field">
+                    <label for="category-name">Nombre</label>
+                    <input id="category-name" type="text" maxlength="80" required>
+                    <p class="field-error" data-error-for="name" hidden></p>
+                </div>
+                <div class="form-field">
+                    <label for="category-description">Descripción</label>
+                    <textarea id="category-description" rows="4" maxlength="500" placeholder="Una breve descripción de la categoría…"></textarea>
+                    <p class="field-error" data-error-for="description" hidden></p>
+                </div>
+                <div class="form-field">
+                    <label for="category-image">Imagen (JPG o PNG, máx. 5 MB)</label>
+                    <input id="category-image" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+                    <div class="image-editor">
+                        <img id="category-image-preview" src="/static/img/category-placeholder.svg" alt="Vista previa de la categoría">
+                        <div>
+                            <p class="field-hint">Imagen representativa de la categoría.</p>
+                            <button class="btn btn-danger-ghost btn-small" type="button" id="category-remove-image" hidden>Quitar imagen actual</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-field form-field-checkbox">
+                    <label class="checkbox-label" for="category-active">
+                        <input id="category-active" type="checkbox" checked>
+                        <span>Categoría activa</span>
+                    </label>
+                </div>
+                <div class="form-status" id="category-form-status" role="status" aria-live="polite"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" type="button" data-close-dialog>Cancelar</button>
+                <button class="btn btn-primary" type="submit" id="category-submit">Guardar categoría</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="modal confirm-dialog" id="confirm-dialog" aria-labelledby="confirm-title">
+        <div class="modal-body">
+            <span class="modal-warning-icon" aria-hidden="true">!</span>
+            <h2 id="confirm-title">Confirmar acción</h2>
+            <p id="confirm-message">Esta acción no se puede deshacer.</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" type="button" id="confirm-cancel">Cancelar</button>
+            <button class="btn btn-danger" type="button" id="confirm-accept">Confirmar</button>
+        </div>
+    </dialog>
+
+    <dialog class="modal" id="recovery-code-dialog" aria-labelledby="recovery-code-title">
+        <div class="modal-body">
+            <span class="auth-step">Guarda este código</span>
+            <h2 id="recovery-code-title">Nuevo código de recuperación</h2>
+            <p>El código anterior quedó invalidado. Guarda este en un lugar seguro; no se volverá a mostrar.</p>
+            <div class="recovery-code" id="new-recovery-code" aria-live="polite"></div>
+            <button class="btn btn-secondary btn-block" type="button" id="copy-new-recovery-code">Copiar código</button>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" type="button" data-close-dialog>Entendido</button>
+        </div>
+    </dialog>
+
+    <div class="toast-container" id="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="/static/js/admin/panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-labelledby="horno-title">
+  <title id="horno-title">Horno artesanal con pan</title>
+  <defs>
+    <linearGradient id="ho-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8d4b6"/>
+      <stop offset="1" stop-color="#d3b48d"/>
+    </linearGradient>
+    <linearGradient id="ho-oven" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a3325"/>
+      <stop offset="1" stop-color="#2f2118"/>
+    </linearGradient>
+    <radialGradient id="ho-fire" cx="50%" cy="70%" r="60%">
+      <stop offset="0" stop-color="#ffb24a"/>
+      <stop offset="0.6" stop-color="#e07b28"/>
+      <stop offset="1" stop-color="#a34a12"/>
+    </radialGradient>
+    <linearGradient id="ho-bread" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0a35b"/>
+      <stop offset="1" stop-color="#b56f2b"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="90" y="46" width="460" height="410" rx="24" fill="url(#ho-wall)"/>
+  <rect x="90" y="46" width="460" height="410" rx="24" fill="none" stroke="#c39d70" stroke-width="3"/>
+  <path d="M90 156h460M90 266h460M90 376h460" stroke="#c9a97e" stroke-width="2" opacity="0.5"/>
+
+  <path d="M150 456h340" stroke="#a98056" stroke-width="10" stroke-linecap="round"/>
+
+  <rect x="178" y="180" width="284" height="220" rx="112" fill="#2b1e15" opacity="0.25"/>
+  <rect x="168" y="166" width="304" height="224" rx="112" fill="url(#ho-oven)"/>
+  <path d="M182 278c0-58 42-98 138-98s138 40 138 98v42c0 38-34 58-138 58s-138-20-138-58Z" fill="#231710" opacity="0.75"/>
+  <path d="M210 330c0-20 54-36 110-36s110 16 110 36-54 34-110 34-110-14-110-34Z" fill="url(#ho-fire)" opacity="0.9"/>
+
+  <g>
+    <path d="M242 292c0-24 26-40 62-40s62 16 62 40c0 15-10 24-24 26-10 2-24 3-38 3s-28-1-38-3c-14-2-24-11-24-26Z" fill="url(#ho-bread)"/>
+    <path d="M262 284c10-7 24-11 42-11s32 4 42 11" fill="none" stroke="#8a4d18" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+    <circle cx="300" cy="300" r="2.4" fill="#7c4212" opacity="0.6"/>
+    <circle cx="322" cy="294" r="2" fill="#7c4212" opacity="0.55"/>
+  </g>
+
+  <g fill="#f6d8a8" opacity="0.85">
+    <circle cx="412" cy="112" r="7"/>
+    <circle cx="444" cy="132" r="5"/>
+    <circle cx="386" cy="140" r="4"/>
+    <circle cx="470" cy="100" r="4"/>
+  </g>
+
+  <g stroke="#8a5a2b" stroke-width="7" stroke-linecap="round">
+    <path d="M126 96h44"/>
+    <path d="M126 122h26"/>
+  </g>
+
+  <g transform="translate(470 380)">
+    <path d="M0 46c0-18 18-30 40-30s40 12 40 30c0 10-7 16-16 17-7 1-16 1-24 1s-17 0-24-1C7 62 0 56 0 46Z" fill="#c98845"/>
+    <path d="M14 40c7-5 16-8 26-8s19 3 26 8" fill="none" stroke="#8a4d18" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <g opacity="0.55" stroke="#b08455" stroke-width="3" stroke-linecap="round">
+    <path d="M112 472h40M180 486h26M300 470h34M420 484h42"/>
+  </g>
+</svg>
